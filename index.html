@@ -29,7 +29,34 @@
     --radius: 18px;
     --container: 1200px;
 }
+.catalogue-section {
+    text-align: center;
+    padding: 60px 20px;
+}
 
+.catalogue-section h2 {
+    margin-bottom: 15px;
+}
+
+.catalogue-section p {
+    margin-bottom: 25px;
+}
+
+.catalogue-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.catalogue-buttons a {
+    background: #172d4a;
+    color: white;
+    padding: 14px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+}
 * {
     margin: 0;
     padding: 0;
@@ -2601,6 +2628,25 @@ document.getElementById("contactForm").addEventListener("submit", function(event
 /* CURRENT YEAR */
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+<section id="catalogue" class="catalogue-section">
+    <h2>Explore Our Furniture Catalogue</h2>
 
+    <p>
+        Discover our complete range of hospital,
+        office and institutional furniture.
+    </p>
+
+    <div class="catalogue-buttons">
+        <a href="/catalogue/runya-furniture-catalogue.pdf"
+           target="_blank" rel="noopener">
+            View Catalogue
+        </a>
+
+        <a href="/catalogue/runya-furniture-catalogue.pdf"
+           download>
+            Download Catalogue
+        </a>
+    </div>
+</section>
 </body>
 </html>
