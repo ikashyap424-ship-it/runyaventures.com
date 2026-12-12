@@ -1635,9 +1635,11 @@ img {
 }
 
 
+
 /* ==================================================
-   RUNYA VENTURES - FACTORY MANUFACTURING GALLERY
-   RESPONSIVE 9:16 PORTRAIT IMAGE SLIDESHOW
+   RUNYA VENTURES
+   FACTORY MANUFACTURING GALLERY
+   UNIFORM 4:3 IMAGE SLIDESHOW
 ================================================== */
 
 
@@ -1681,17 +1683,17 @@ img {
 }
 
 
-/* 3. SLIDESHOW OUTER CONTAINER */
+/* 3. SLIDESHOW CONTAINER */
 
 .factory-slider {
     position: relative;
     width: 100%;
-    height: auto;
-    min-height: 0;
+    height: auto !important;
+    min-height: 0 !important;
     display: flex;
     align-items: center;
-    box-sizing: border-box;
     padding: 15px;
+    box-sizing: border-box;
     background: #111827;
     border-radius: 16px;
     box-shadow: 0 12px 35px rgba(0,0,0,0.12);
@@ -1703,8 +1705,8 @@ img {
 
 .factory-track-container {
     width: 100%;
-    height: 680px;
-    min-height: 0;
+    height: 390px !important;
+    min-height: 0 !important;
     overflow: hidden;
     border-radius: 12px;
     box-sizing: border-box;
@@ -1714,48 +1716,48 @@ img {
 /* 5. SLIDES TRACK */
 
 .factory-track {
-    display: flex;
+    display: flex !important;
     align-items: stretch;
     width: 100%;
-    height: 100%;
+    height: 100% !important;
     transition: transform 0.65s ease-in-out;
     will-change: transform;
 }
 
 
-/* 6. INDIVIDUAL IMAGE SLIDES */
+/* 6. INDIVIDUAL SLIDES */
 
 .factory-slide {
     position: relative;
-    flex: 0 0 33.333333%;
+    flex: 0 0 33.333333% !important;
     width: 33.333333%;
-    min-width: 0;
-    height: 100%;
-    padding: 10px;
+    min-width: 0 !important;
+    height: 100% !important;
+    padding: 8px;
     box-sizing: border-box;
     overflow: hidden;
 }
 
 
-/* 7. PORTRAIT IMAGE FITTING */
+/* 7. UNIFORM IMAGE DIMENSIONS */
 
 .factory-slide img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    max-height: none;
-    aspect-ratio: 9 / 16;
-    object-fit: contain;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 4 / 3 !important;
+    object-fit: cover !important;
     object-position: center;
-    background: transparent;
+    background: #172337;
     border-radius: 10px;
     cursor: pointer;
     transition: transform 0.4s ease;
 }
 
 .factory-slide:hover img {
-    transform: scale(1.02);
+    transform: scale(1.03);
 }
 
 
@@ -1763,9 +1765,9 @@ img {
 
 .factory-caption {
     position: absolute;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
     padding: 35px 20px 20px;
     color: #fff;
     background: linear-gradient(
@@ -1800,7 +1802,6 @@ img {
     justify-content: center;
     width: 45px;
     height: 45px;
-    flex-shrink: 0;
     border: none;
     border-radius: 50%;
     background: rgba(23,35,55,0.95);
@@ -1829,7 +1830,7 @@ img {
 }
 
 
-/* 10. SLIDESHOW DOTS */
+/* 10. DOT NAVIGATION */
 
 .factory-dots {
     display: flex;
@@ -1927,11 +1928,11 @@ img {
     }
 
     .factory-track-container {
-        height: 600px;
+        height: 340px !important;
     }
 
     .factory-slide {
-        flex-basis: 50%;
+        flex-basis: 50% !important;
         width: 50%;
     }
 
@@ -1965,12 +1966,12 @@ img {
     }
 
     .factory-track-container {
-        height: min(75vh, 620px);
-        min-height: 400px;
+        height: auto !important;
+        aspect-ratio: 4 / 3;
     }
 
     .factory-slide {
-        flex-basis: 100%;
+        flex-basis: 100% !important;
         width: 100%;
         padding: 5px;
     }
@@ -2019,10 +2020,6 @@ img {
         font-size: 24px;
     }
 
-    .factory-track-container {
-        height: 480px;
-    }
-
 }
 
 
@@ -2040,7 +2037,6 @@ img {
     }
 
 }
-
 
 </style>
 </head>
