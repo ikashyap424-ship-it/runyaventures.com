@@ -1633,9 +1633,11 @@ img {
     background: #c69b55;
     transform: translateY(-3px);
 }
-/* =====================================
-   FACTORY MANUFACTURING GALLERY
-===================================== */
+
+/* =========================================
+   RUNYA FACTORY MANUFACTURING GALLERY
+   9:16 PORTRAIT IMAGE SLIDESHOW
+========================================= */
 
 .factory-section {
     padding: 80px 6%;
@@ -1647,6 +1649,8 @@ img {
     max-width: 1250px;
     margin: auto;
 }
+
+/* HEADING */
 
 .factory-heading {
     text-align: center;
@@ -1664,101 +1668,106 @@ img {
     font-size: 16px;
     color: #687386;
     line-height: 1.7;
+}
 
-/* FACTORY SLIDESHOW - RATIO FIX */
+/* SLIDESHOW CONTAINER */
 
 .factory-slider {
     position: relative;
     width: 100%;
-    height: auto !important;
-    min-height: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    height: auto;
+    min-height: 0;
+    background: #111827;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
 }
+
+/* IMAGE TRACK WINDOW */
 
 .factory-track-container {
     width: 100%;
-    height: auto !important;
-    aspect-ratio: 16 / 9;
+    height: 650px;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: 10px;
+    background: #111827;
 }
+
+/* IMAGE TRACK */
 
 .factory-track {
     display: flex;
     width: 100%;
     height: 100%;
-    transition: transform 0.65s ease;
+    transition: transform 0.65s ease-in-out;
 }
+
+/* INDIVIDUAL SLIDES */
 
 .factory-slide {
     flex: 0 0 33.3333%;
-    min-width: 0 !important;
-    height: 100% !important;
-    padding: 8px;
+    min-width: 0;
+    height: 100%;
+    padding: 10px;
     box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
 }
+
+/* PORTRAIT IMAGES */
 
 .factory-slide img {
     display: block;
     width: 100%;
-    height: 100% !important;
-    aspect-ratio: auto;
+    height: 100%;
     object-fit: contain;
+    object-position: center;
+    aspect-ratio: 9 / 16;
     background: #17232d;
     border-radius: 10px;
-}
-
-/* TABLET */
-@media(max-width: 900px) {
-    .factory-slide {
-        flex-basis: 50%;
-    }
-}
-
-/* MOBILE */
-@media(max-width: 600px) {
-    .factory-slide {
-        flex-basis: 100%;
-    }
-
-    .factory-track-container {
-        aspect-ratio: 4 / 3;
-    }
-}
-
+    cursor: pointer;
+    transition: transform 0.4s ease;
 }
 
 .factory-slide:hover img {
-    transform: scale(1.03);
+    transform: scale(1.02);
 }
+
+/* IMAGE CAPTION */
 
 .factory-caption {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 35px 30px 25px;
-    color: #fff;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 35px 20px 20px;
+    color: white;
     background: linear-gradient(
         transparent,
-        rgba(0, 0, 0, 0.8)
+        rgba(0,0,0,0.85)
     );
+    border-radius: 0 0 10px 10px;
+    pointer-events: none;
 }
 
 .factory-caption h3 {
-    font-size: 23px;
-    margin: 0 0 8px;
+    font-size: 20px;
+    margin: 0 0 7px;
 }
 
 .factory-caption p {
-    font-size: 14px;
+    font-size: 13px;
     margin: 0;
     color: #e5e7eb;
 }
 
+/* NAVIGATION ARROWS */
+
 .factory-btn {
+    flex-shrink: 0;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -1766,30 +1775,33 @@ img {
     height: 45px;
     border: none;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255,255,255,0.95);
     color: #172033;
-    font-size: 24px;
+    font-size: 22px;
     cursor: pointer;
     z-index: 5;
     transition: 0.3s ease;
 }
 
 .factory-btn:hover {
-    background: #ffffff;
+    background: #c9a66b;
     transform: translateY(-50%) scale(1.1);
 }
 
 .factory-prev {
-    left: 18px;
+    left: 22px;
 }
 
 .factory-next {
-    right: 18px;
+    right: 22px;
 }
+
+/* DOT NAVIGATION */
 
 .factory-dots {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 9px;
     margin-top: 22px;
     flex-wrap: wrap;
@@ -1798,6 +1810,7 @@ img {
 .factory-dot {
     width: 9px;
     height: 9px;
+    padding: 0;
     border: none;
     border-radius: 50%;
     background: #cbd5e1;
@@ -1808,7 +1821,7 @@ img {
 .factory-dot.active {
     width: 25px;
     border-radius: 10px;
-    background: #172033;
+    background: #c9a66b;
 }
 
 /* LIGHTBOX */
@@ -1818,10 +1831,10 @@ img {
     position: fixed;
     z-index: 9999;
     inset: 0;
-    background: rgba(0, 0, 0, 0.95);
+    background: rgba(0,0,0,0.95);
     align-items: center;
     justify-content: center;
-    padding: 30px;
+    padding: 25px;
 }
 
 .factory-lightbox.active {
@@ -1831,7 +1844,10 @@ img {
 .factory-lightbox img {
     max-width: 95%;
     max-height: 90vh;
+    width: auto;
+    height: auto;
     object-fit: contain;
+    aspect-ratio: 9 / 16;
     border-radius: 8px;
 }
 
@@ -1839,56 +1855,122 @@ img {
     position: absolute;
     top: 20px;
     right: 30px;
-    color: #fff;
+    color: white;
     font-size: 38px;
     cursor: pointer;
     background: none;
     border: none;
 }
 
-/* RESPONSIVE DESIGN */
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+
     .factory-section {
-        padding: 55px 5%;
+        padding: 65px 4%;
+    }
+
+    .factory-track-container {
+        height: 580px;
+    }
+
+    .factory-slide {
+        flex-basis: 50%;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .factory-section {
+        padding: 55px 4%;
     }
 
     .factory-heading h2 {
         font-size: 28px;
     }
 
+    .factory-heading p {
+        font-size: 14px;
+    }
+
+    .factory-slider {
+        padding: 8px;
+        gap: 0;
+    }
+
+    .factory-track-container {
+        height: min(75vh, 620px);
+        min-height: 400px;
+    }
+
     .factory-slide {
-        height: 350px;
+        flex-basis: 100%;
+        padding: 5px;
     }
 
-    .factory-caption {
-        padding: 25px 18px 18px;
-    }
-
-    .factory-caption h3 {
-        font-size: 19px;
+    .factory-slide img {
+        border-radius: 8px;
     }
 
     .factory-btn {
-        width: 38px;
-        height: 38px;
-        font-size: 20px;
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
     }
+
+    .factory-prev {
+        left: 12px;
+    }
+
+    .factory-next {
+        right: 12px;
+    }
+
+    .factory-caption {
+        left: 5px;
+        right: 5px;
+        bottom: 5px;
+    }
+
+    .factory-caption h3 {
+        font-size: 17px;
+    }
+
 }
 
-@media (max-width: 480px) {
-    .factory-slide {
-        height: 270px;
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .factory-track-container {
+        height: 480px;
     }
 
     .factory-heading h2 {
         font-size: 24px;
     }
 
-    .factory-caption p {
-        font-size: 12px;
-    }
 }
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .factory-track,
+    .factory-slide img,
+    .factory-btn {
+        transition: none !important;
+    }
+
+}
+
 
 </style>
 </head>
