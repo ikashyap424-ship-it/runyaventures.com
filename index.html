@@ -1700,18 +1700,16 @@ img {
     overflow: hidden;
 }
 
-
 /* 4. SLIDESHOW VIEWPORT */
 
 .factory-track-container {
     width: 100%;
-    height: 390px !important;
+    height: 540px !important;
     min-height: 0 !important;
     overflow: hidden;
     border-radius: 12px;
     box-sizing: border-box;
 }
-
 
 /* 5. SLIDES TRACK */
 
@@ -1739,7 +1737,7 @@ img {
 }
 
 
-/* 7. UNIFORM IMAGE DIMENSIONS */
+/* 7. PORTRAIT IMAGE DIMENSIONS */
 
 .factory-slide img {
     display: block !important;
@@ -1747,7 +1745,7 @@ img {
     height: 100% !important;
     min-height: 0 !important;
     max-height: none !important;
-    aspect-ratio: 4 / 3 !important;
+    aspect-ratio: 3 / 4 !important;
     object-fit: cover !important;
     object-position: center;
     background: #172337;
@@ -1759,7 +1757,6 @@ img {
 .factory-slide:hover img {
     transform: scale(1.03);
 }
-
 
 /* 8. IMAGE CAPTIONS */
 
@@ -1916,11 +1913,8 @@ img {
     border: none;
 }
 
-
-/* ==================================================
-   13. TABLET RESPONSIVENESS
-================================================== */
-
+/* 13. TABLET RESPONSIVENESS */
+    
 @media (max-width: 900px) {
 
     .factory-section {
@@ -1928,7 +1922,7 @@ img {
     }
 
     .factory-track-container {
-        height: 340px !important;
+        height: 580px !important;
     }
 
     .factory-slide {
@@ -1937,12 +1931,9 @@ img {
     }
 
 }
-
-
 /* ==================================================
    14. MOBILE RESPONSIVENESS
 ================================================== */
-
 @media (max-width: 600px) {
 
     .factory-section {
@@ -1967,7 +1958,7 @@ img {
 
     .factory-track-container {
         height: auto !important;
-        aspect-ratio: 4 / 3;
+        aspect-ratio: 3 / 4;
     }
 
     .factory-slide {
@@ -2008,8 +1999,6 @@ img {
     }
 
 }
-
-
 /* ==================================================
    15. SMALL MOBILE
 ================================================== */
