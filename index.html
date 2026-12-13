@@ -2366,6 +2366,153 @@ section,
 
 }
 
+/* ==========================================
+   RUNYA — INDUSTRIAL COMMERCIAL ABOUT SECTION
+========================================== */
+
+#about {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 5% 50%,
+            rgba(190, 195, 198, 0.22),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #f7f7f5 0%,
+            #eef0f0 48%,
+            #ffffff 100%
+        );
+}
+
+/* Brushed steel architectural texture */
+
+#about::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            115deg,
+            transparent 35%,
+            rgba(120,130,140,0.055) 50%,
+            transparent 65%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 45px,
+            rgba(100,110,120,0.045) 46px,
+            transparent 47px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 85px,
+            rgba(100,110,120,0.035) 86px,
+            transparent 87px
+        );
+
+    opacity: .8;
+}
+
+/* Steel-inspired image frames */
+
+.about-visual {
+    position: relative;
+    padding: 12px;
+    border: 1px solid rgba(130,140,150,.25);
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.8),
+        rgba(210,215,218,.35)
+    );
+
+    box-shadow:
+        0 25px 70px rgba(16,24,32,.10),
+        inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+/* Main commercial furniture image */
+
+.about-image-main {
+    filter: saturate(.88) contrast(1.04);
+    border: 1px solid rgba(16,24,32,.12);
+
+    box-shadow:
+        0 20px 45px rgba(16,24,32,.16);
+}
+
+/* Secondary furniture image */
+
+.about-image-small {
+    border: 9px solid #eef0f0 !important;
+
+    box-shadow:
+        0 15px 40px rgba(16,24,32,.18);
+}
+
+/* Premium steel accent */
+
+.about-stamp {
+    border-left: 4px solid #c9a66b;
+    box-shadow: 0 20px 45px rgba(0,0,0,.2);
+}
+
+/* Content refinement */
+
+.about-content {
+    position: relative;
+    z-index: 2;
+}
+
+.about-content .section-heading {
+    color: #17232d;
+}
+
+.about-point i {
+    color: #a17c42;
+    transition: transform .3s ease;
+}
+
+.about-point:hover i {
+    transform: translateY(-4px);
+}
+
+/* Metallic divider */
+
+#about .section-label::before {
+    width: 38px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        #8c969e,
+        #c9a66b
+    );
+}
+
+/* Mobile refinement */
+
+@media (max-width: 780px) {
+
+    #about {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .about-visual {
+        padding: 8px;
+    }
+
+}
+
 </style>
 </head>
 
