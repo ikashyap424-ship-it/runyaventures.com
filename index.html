@@ -332,20 +332,28 @@ img {
 }
 
 /* HERO */
-<div class="catalogue-buttons">
-    <a href="/catalogue/runya-furniture-catalogue.pdf"
-       target="_blank"
-       rel="noopener"
-       class="catalogue-btn">
-       View Catalogue
-    </a>
 
-    <a href="/catalogue/runya-furniture-catalogue.pdf"
-       download
-       class="catalogue-btn">
-       Download Catalogue
-    </a>
-</div>
+.hero {
+    min-height: 760px;
+    height: 100vh;
+    max-height: 950px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+        linear-gradient(90deg,
+            rgba(10,17,23,.94) 0%,
+            rgba(10,17,23,.79) 48%,
+            rgba(10,17,23,.28) 100%
+        ),
+        linear-gradient(0deg,
+            rgba(10,17,23,.55),
+            transparent 50%
+        ),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
+    overflow: hidden;
+}
 .hero {
     min-height: 760px;
     height: 100vh;
