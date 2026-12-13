@@ -3676,124 +3676,170 @@ section,
 }
 
 
-/* =========================================
-   RUNYA — PREMIUM ARCHITECTURAL BACKGROUND
-   Ambient daylight + window shadows + grid
-========================================= */
+
+/* ==========================================
+   RUNYA — ARCHITECTURAL AMBIENT MOTION
+   Moving daylight / blueprint / soft shadows
+========================================== */
 
 body {
     position: relative;
-    background-color: #f7f7f5;
+    background: #f7f7f5;
 }
 
-/* Soft ambient daylight */
+/* LAYER 1 — MOVING NATURAL DAYLIGHT */
 body::before {
     content: "";
     position: fixed;
-    inset: 0;
+    inset: -30%;
     z-index: 0;
     pointer-events: none;
 
     background:
         radial-gradient(
-            ellipse at 15% 15%,
-            rgba(213, 177, 107, 0.13),
-            transparent 38%
+            ellipse at 20% 30%,
+            rgba(213,177,107,.19),
+            transparent 32%
         ),
         radial-gradient(
-            ellipse at 85% 65%,
-            rgba(125, 145, 130, 0.10),
-            transparent 42%
+            ellipse at 75% 65%,
+            rgba(125,145,130,.14),
+            transparent 35%
         ),
-        linear-gradient(
-            115deg,
-            rgba(255,255,255,0.30),
-            rgba(238,235,226,0.12),
-            rgba(255,255,255,0.30)
+        radial-gradient(
+            ellipse at 50% 10%,
+            rgba(255,255,255,.8),
+            transparent 40%
         );
 
-    animation: runyaDaylight 24s ease-in-out infinite alternate;
+    filter: blur(35px);
+    animation: runyaLightTravel 22s ease-in-out infinite alternate;
 }
 
-/* Architectural grid and diagonal window shadows */
+/* LAYER 2 — ARCHITECTURAL GRID + WINDOW SHADOWS */
 body::after {
     content: "";
     position: fixed;
-    inset: 0;
+    inset: -5%;
     z-index: 0;
     pointer-events: none;
 
     background-image:
+
+        /* Fine architectural grid */
         linear-gradient(
             90deg,
-            transparent 49.9%,
-            rgba(74,85,72,0.055) 50%,
-            transparent 50.1%
+            transparent 49.7%,
+            rgba(74,85,72,.075) 50%,
+            transparent 50.3%
         ),
+
         linear-gradient(
             0deg,
-            transparent 49.9%,
-            rgba(74,85,72,0.055) 50%,
-            transparent 50.1%
+            transparent 49.7%,
+            rgba(74,85,72,.075) 50%,
+            transparent 50.3%
         ),
-        repeating-linear-gradient(
+
+        /* Moving diagonal sunlight */
+        linear-gradient(
             115deg,
-            transparent 0px,
-            transparent 125px,
-            rgba(140,98,57,0.035) 126px,
-            rgba(140,98,57,0.035) 210px,
-            transparent 211px,
-            transparent 330px
+            transparent 20%,
+            rgba(140,98,57,.035) 34%,
+            rgba(255,255,255,.22) 39%,
+            transparent 48%,
+            transparent 72%,
+            rgba(140,98,57,.035) 82%,
+            transparent 90%
+        ),
+
+        /* Subtle blueprint cross-lines */
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 119px,
+            rgba(74,85,72,.035) 120px 121px,
+            transparent 122px 240px
         );
 
     background-size:
-        85px 85px,
-        85px 85px,
+        80px 80px,
+        80px 80px,
+        200% 200%,
         100% 100%;
 
-    animation: runyaShadowMove 35s ease-in-out infinite alternate;
+    animation: runyaArchitectureDrift 32s ease-in-out infinite alternate;
 }
 
-@keyframes runyaDaylight {
+/* DAYLIGHT TRAVELS SLOWLY ACROSS THE PAGE */
+@keyframes runyaLightTravel {
     0% {
-        background-position: 0% 0%;
-        filter: brightness(1);
+        transform: translate3d(-5%, -2%, 0) scale(1);
     }
+
+    50% {
+        transform: translate3d(3%, 3%, 0) scale(1.08);
+    }
+
     100% {
-        background-position: 100% 70%;
-        filter: brightness(1.04);
+        transform: translate3d(7%, -3%, 0) scale(1.03);
     }
 }
 
-@keyframes runyaShadowMove {
+/* GRID AND WINDOW LIGHT MOVE AT DIFFERENT SPEEDS */
+@keyframes runyaArchitectureDrift {
     0% {
-        background-position: 0 0, 0 0, -2% -1%;
+        background-position:
+            0 0,
+            0 0,
+            0% 0%,
+            0 0;
     }
+
+    50% {
+        background-position:
+            30px 18px,
+            -18px 25px,
+            55% 40%,
+            20px 0;
+    }
+
     100% {
-        background-position: 35px 35px, -35px -35px, 3% 2%;
+        background-position:
+            65px 35px,
+            -40px 55px,
+            100% 100%,
+            40px 0;
     }
 }
 
-/* Keep website content above the background */
-header,
-main,
-footer {
+/* KEEP ALL WEBSITE CONTENT ABOVE THE BACKGROUND */
+body > * {
     position: relative;
     z-index: 1;
 }
 
-/* Mobile refinement */
+/* FIXED NAVIGATION MUST REMAIN ABOVE EVERYTHING */
+.header {
+    z-index: 1000;
+}
+
+/* MOBILE — LESS VISUAL INTENSITY */
 @media (max-width: 780px) {
+    body::before {
+        opacity: .65;
+    }
+
     body::after {
-        opacity: 0.55;
+        opacity: .55;
         background-size:
             55px 55px,
             55px 55px,
+            200% 200%,
             100% 100%;
     }
 }
 
-/* Accessibility */
+/* ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
     body::before,
     body::after {
