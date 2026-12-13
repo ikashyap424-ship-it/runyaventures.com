@@ -2897,6 +2897,184 @@ img {
     margin: 0 auto 25px;
     max-width: 650px;
 }
+    
+/* ==========================================
+   RUNYA — CINEMATIC PREMIUM ARCHITECTURE
+   VISUAL ENHANCEMENT
+========================================== */
+
+/* HERO ATMOSPHERE */
+
+.hero {
+    isolation: isolate;
+}
+
+/* GOLDEN ARCHITECTURAL LIGHT + GRID */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            ellipse at 78% 35%,
+            rgba(224, 190, 130, 0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 20% 85%,
+            rgba(201, 166, 107, 0.13),
+            transparent 40%
+        ),
+        linear-gradient(
+            rgba(228, 201, 148, 0.055) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(228, 201, 148, 0.055) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        100% 100%,
+        100% 100%,
+        100px 100px,
+        100px 100px;
+
+    animation: architecturalAtmosphere 35s linear infinite;
+}
+
+/* EXISTING ARCHITECTURAL RINGS */
+
+.hero::after {
+    z-index: 1;
+    pointer-events: none;
+    animation: architecturalRings 20s ease-in-out infinite alternate;
+}
+
+/* KEEP CONTENT ABOVE ANIMATIONS */
+
+.hero-content,
+.hero-bottom {
+    position: relative;
+    z-index: 2;
+}
+
+/* SLOW GRID MOVEMENT */
+
+@keyframes architecturalAtmosphere {
+    from {
+        background-position:
+            0 0,
+            0 0,
+            0 0,
+            0 0;
+    }
+
+    to {
+        background-position:
+            0 0,
+            0 0,
+            100px 100px,
+            100px 100px;
+    }
+}
+
+/* FLOATING ARCHITECTURAL RINGS */
+
+@keyframes architecturalRings {
+    from {
+        transform: translate3d(0, 0, 0);
+        opacity: 0.45;
+    }
+
+    to {
+        transform: translate3d(-35px, -25px, 0);
+        opacity: 0.85;
+    }
+}
+
+
+/* ==========================================
+   CINEMATIC SCROLL REVEALS
+========================================== */
+
+.reveal {
+    filter: blur(7px);
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(.2,.7,.2,1),
+        filter 1s ease;
+}
+
+.reveal.visible {
+    filter: blur(0);
+}
+
+
+/* ==========================================
+   PREMIUM IMAGE HOVER
+========================================== */
+
+.product-card img,
+.about-image-main,
+.about-image-small,
+.why-image {
+    transition:
+        transform 1.2s cubic-bezier(.2,.7,.2,1),
+        filter 1.2s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.07);
+    filter: brightness(1.08);
+}
+
+.about-visual:hover .about-image-main {
+    transform: scale(1.015);
+}
+
+
+/* ==========================================
+   REFINED CARD INTERACTIONS
+========================================== */
+
+.capability-card,
+.director-card,
+.process-card {
+    transition:
+        transform .55s cubic-bezier(.2,.7,.2,1),
+        box-shadow .55s ease,
+        border-color .55s ease;
+}
+
+.process-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 45px rgba(16,24,32,.09);
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero::before,
+    .hero::after {
+        animation: none !important;
+    }
+
+    .reveal {
+        filter: none !important;
+    }
+
+}
+
 </style>
 
 <script>
