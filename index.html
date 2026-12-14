@@ -2873,88 +2873,37 @@ section,
 <!-- ABOUT -->
 <section class="section" id="about">
     <div class="container about-grid">
+<div class="product-showcase reveal">
 
-/* ==========================================
-   RUNYA — 29 PRODUCT AUTOMATIC SLIDESHOW
-========================================== */
+    <div class="product-showcase-frame">
+        <img id="aboutProductImage"
+             src="display/display1.png"
+             alt="Runya furniture collection">
 
-document.addEventListener("DOMContentLoaded", function () {
+        <div class="showcase-counter">
+            <span id="aboutProductCurrent">01</span>
+            <span class="counter-divider">/</span>
+            <span>29</span>
+        </div>
 
-    const image = document.getElementById("aboutProductImage");
-    const current = document.getElementById("aboutProductCurrent");
-    const progress = document.getElementById("aboutProductProgress");
-    const next = document.getElementById("aboutProductNext");
-    const prev = document.getElementById("aboutProductPrev");
+        <div class="product-showcase-overlay">
+            <span class="showcase-eyebrow">RUNYA COLLECTION</span>
+            <h3>Designed for Better Spaces.</h3>
+            <p>Furniture crafted with precision and purpose.</p>
+        </div>
 
-    if (!image || !current || !progress) return;
+        <div class="showcase-controls">
+            <button type="button" id="aboutProductPrev">‹</button>
+            <button type="button" id="aboutProductNext">›</button>
+        </div>
 
-    const total = 29;
-    const duration = 4000;
+        <div class="showcase-progress">
+            <div id="aboutProductProgress"></div>
+        </div>
+    </div>
 
-    let index = 0;
-    let timer;
-    let startTime;
-
-    function preloadNext() {
-        const preload = new Image();
-        preload.src = `display/display${(index + 1) % total + 1}.png`;
-    }
-
-    function showProduct(newIndex) {
-
-        index = (newIndex + total) % total;
-
-        image.classList.add("changing");
-
-        setTimeout(() => {
-
-            image.src = `display/display${index + 1}.png`;
-
-            current.textContent = String(index + 1).padStart(2, "0");
-
-            image.onload = () => {
-                image.classList.remove("changing");
-            };
-
-            preloadNext();
-
-        }, 350);
-
-        progress.style.width = "0%";
-        startProgress();
-    }
-
-    function startProgress() {
-
-        clearInterval(timer);
-        startTime = Date.now();
-
-        timer = setInterval(() => {
-
-            const elapsed = Date.now() - startTime;
-            const percent = Math.min((elapsed / duration) * 100, 100);
-
-            progress.style.width = percent + "%";
-
-            if (elapsed >= duration) {
-                showProduct(index + 1);
-            }
-
-        }, 50);
-    }
-
-    next.addEventListener("click", () => showProduct(index + 1));
-    prev.addEventListener("click", () => showProduct(index - 1));
-
-    image.addEventListener("error", () => {
-        image.classList.remove("changing");
-        console.error("Unable to load product image:", image.src);
-    });
-
-    preloadNext();
-    startProgress();
-
-});
+</div>
+/
 
             </div>
 
