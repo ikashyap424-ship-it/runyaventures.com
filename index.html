@@ -2566,13 +2566,53 @@ section,
     z-index: 2;
 }
 
-/* MOBILE VIDEO */
+
+/* =========================================
+   RUNYA - MOBILE CINEMATIC VIDEO BACKGROUND
+========================================= */
 
 @media (max-width: 780px) {
-    .hero-background-video {
-        object-position: center;
+
+    .hero {
+        position: relative !important;
+        isolation: isolate !important;
+        overflow: hidden !important;
+        background: #101820 !important;
     }
+
+    .hero-background-video {
+        position: absolute !important;
+
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+
+        width: 100% !important;
+        height: 100% !important;
+
+        object-fit: cover !important;
+        object-position: center center !important;
+
+        display: block !important;
+        z-index: 0 !important;
+        pointer-events: none;
+    }
+
+    .hero-video-overlay {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 1 !important;
+    }
+
+    .hero > .container,
+    .hero > .factory-catalogue {
+        position: relative;
+        z-index: 2;
+    }
+
 }
+
     
 /* =====================================
    RUNYA PREMIUM CATALOGUE BUTTON
@@ -2720,17 +2760,24 @@ section,
 <section class="hero" id="home">
     <!-- RUNYA HERO BACKGROUND VIDEO -->
 
-<video class="hero-background-video"
-       autoplay
-       muted
-       loop
-       playsinline
-       preload="auto"
-       aria-hidden="true">
 
-    <source src="videos/55548-501516518.MP4" type="video/mp4">
+<video
+    class="hero-background-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    disablepictureinpicture
+    aria-hidden="true">
+
+    <source src="videos/55548-501516518.mp4" type="video/mp4">
 
 </video>
+
+<div class="hero-video-overlay"></div>
+
 
 <div class="hero-video-overlay"></div>
     <div class="container">
@@ -4924,5 +4971,44 @@ document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </section>
+    
+/* Your existing code above */
+
+</script>
+
+</section>
+
+<!-- RUNYA MOBILE VIDEO AUTOPLAY FIX -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const video = document.querySelector(".hero-background-video");
+
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    function startBackgroundVideo() {
+        if (document.hidden) return;
+        video.play().catch(function () {});
+    }
+
+    video.addEventListener("loadeddata", startBackgroundVideo);
+    window.addEventListener("pageshow", startBackgroundVideo);
+
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) startBackgroundVideo();
+    });
+
+    startBackgroundVideo();
+});
+</script>
+
+</body>
+</html>
+
 </body>
 </html>
