@@ -3569,13 +3569,23 @@ section,
    RUNYA - PREMIUM ANIMATED EXPERTISE SECTION
 ========================================== */
 
-.capabilities {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: #101923 !important;
-    padding-top: 110px;
-    padding-bottom: 110px;
+/* EXPERTISE SECTION VIDEO BACKGROUND */
+.capabilities-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.capabilities-video-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 15, 22, 0.78);
+    z-index: -1;
+    pointer-events: none;
 }
 
 /* ARCHITECTURAL GRID BACKGROUND */
