@@ -2573,6 +2573,110 @@ section,
         object-position: center;
     }
 }
+    
+/* =====================================
+   RUNYA PREMIUM CATALOGUE BUTTON
+===================================== */
+
+.factory-catalogue-buttons a.factory-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    padding: 17px 30px;
+    min-width: 230px;
+
+    color: #101820 !important;
+    background: linear-gradient(135deg, #f1d49b, #c9a66b, #e7c78e);
+
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 4px;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    box-shadow: 0 10px 30px rgba(201,166,107,0.22);
+
+    position: relative;
+    overflow: hidden;
+
+    transition: all 0.35s ease;
+}
+
+/* Shine animation */
+
+.factory-catalogue-buttons a.factory-pdf-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,0.65),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+}
+
+.factory-catalogue-buttons a.factory-pdf-btn:hover::before {
+    left: 150%;
+}
+
+.factory-catalogue-buttons a.factory-pdf-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 38px rgba(201,166,107,0.35);
+    background: linear-gradient(135deg, #f8e5bd, #d9b779);
+}
+
+.factory-catalogue-buttons a.factory-pdf-btn i {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.factory-catalogue-buttons a.factory-pdf-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* Secondary download button */
+
+.factory-catalogue-buttons a.factory-download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 16px 25px;
+
+    color: white !important;
+    background: rgba(255,255,255,0.07);
+
+    border: 1px solid rgba(228,201,148,0.45);
+    border-radius: 4px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.factory-catalogue-buttons a.factory-download-btn:hover {
+    background: rgba(255,255,255,0.16);
+    border-color: #e4c994;
+    transform: translateY(-3px);
+}
+
 </style>
 </head>
 
