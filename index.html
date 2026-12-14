@@ -2512,7 +2512,67 @@ section,
     }
 
 }
+/* =====================================
+   RUNYA CINEMATIC VIDEO HERO BACKGROUND
+===================================== */
 
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    /* Remove old static background image */
+    background: #101820 !important;
+}
+
+/* VIDEO LAYER */
+
+.hero-background-video {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* DARK CINEMATIC OVERLAY */
+
+.hero-video-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(10,17,23,0.88) 0%,
+        rgba(10,17,23,0.58) 48%,
+        rgba(10,17,23,0.25) 100%
+    );
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* KEEP EXISTING CONTENT ABOVE VIDEO */
+
+.hero-content,
+.hero-bottom {
+    position: relative;
+    z-index: 2;
+}
+
+/* MOBILE VIDEO */
+
+@media (max-width: 780px) {
+    .hero-background-video {
+        object-position: center;
+    }
+}
 </style>
 </head>
 
@@ -2554,6 +2614,21 @@ section,
 
 <!-- HERO -->
 <section class="hero" id="home">
+    <!-- RUNYA HERO BACKGROUND VIDEO -->
+
+<video class="hero-background-video"
+       autoplay
+       muted
+       loop
+       playsinline
+       preload="auto"
+       aria-hidden="true">
+
+    <source src="videos/55548-501516518.mp4" type="video/mp4">
+
+</video>
+
+<div class="hero-video-overlay"></div>
     <div class="container">
         <div class="hero-content">
 
