@@ -4447,6 +4447,47 @@ body > * {
     }
 }
 
+/* =========================================
+   RUNYA — PREMIUM APPROACH WALLPAPER
+========================================= */
+
+#approach {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(246, 245, 242, 0.25),
+            rgba(246, 245, 242, 0.25)
+        ),
+        url("/images/approach-wallpaper.jpg")
+        center center / cover no-repeat;
+
+    background-attachment: fixed;
+}
+
+/* Keep content above wallpaper */
+#approach .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Mobile */
+@media (max-width: 780px) {
+    #approach {
+        background:
+            linear-gradient(
+                rgba(246, 245, 242, 0.30),
+                rgba(246, 245, 242, 0.30)
+            ),
+            url("/images/approach-wallpaper.jpg")
+            center center / cover no-repeat;
+
+        background-attachment: scroll;
+    }
+}
+
 </style>
 
 <script>
