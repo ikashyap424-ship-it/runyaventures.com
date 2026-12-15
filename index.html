@@ -4693,8 +4693,9 @@ body > * {
     }
 }
 
+
 /* =========================================
-   RUNYA — PREMIUM APPROACH WALLPAPER
+   RUNYA — PREMIUM APPROACH SECTION
 ========================================= */
 
 #approach {
@@ -4704,8 +4705,8 @@ body > * {
 
     background:
         linear-gradient(
-            rgba(246, 245, 242, 0.25),
-            rgba(246, 245, 242, 0.25)
+            rgba(15, 22, 27, 0.55),
+            rgba(15, 22, 27, 0.55)
         ),
         url("/images/approach-wallpaper.jpg")
         center center / cover no-repeat;
@@ -4713,30 +4714,103 @@ body > * {
     background-attachment: fixed;
 }
 
-/* Keep content above wallpaper */
+/* Content above background */
+
 #approach .container {
     position: relative;
     z-index: 1;
 }
 
-/* Mobile */
+/* Section label */
+
+#approach .section-label {
+    color: #e4c994 !important;
+    font-weight: 800;
+}
+
+/* Main heading */
+
+#approach .section-heading {
+    color: #ffffff !important;
+    font-weight: 800;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.4);
+}
+
+/* Golden heading text */
+
+#approach .section-heading .gold {
+    color: #e4c994 !important;
+}
+
+/* Intro paragraph */
+
+#approach .section-description {
+    color: #ffffff !important;
+    opacity: 1;
+    font-size: 16px;
+    line-height: 1.9;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* Individual approach headings */
+
+#approach .why-item h3 {
+    color: #ffffff !important;
+    font-size: 17px;
+    font-weight: 800;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* Approach descriptions */
+
+#approach .why-item p {
+    color: rgba(255,255,255,0.94) !important;
+    font-size: 14px;
+    line-height: 1.9;
+    text-shadow: 0 2px 7px rgba(0,0,0,0.45);
+}
+
+/* Divider lines */
+
+#approach .why-item {
+    border-color: rgba(255,255,255,0.22);
+}
+
+/* Icons */
+
+#approach .why-icon {
+    background: rgba(255,255,255,0.95);
+    color: #a17c42;
+}
+
+/* Mobile optimization */
+
 @media (max-width: 780px) {
     #approach {
         background:
             linear-gradient(
-                rgba(246, 245, 242, 0.30),
-                rgba(246, 245, 242, 0.30)
+                rgba(15,22,27,0.66),
+                rgba(15,22,27,0.66)
             ),
             url("/images/approach-wallpaper.jpg")
             center center / cover no-repeat;
 
         background-attachment: scroll;
     }
+
+    #approach .section-description {
+        font-size: 14px;
+    }
+
+    #approach .why-item h3 {
+        font-size: 15px;
+    }
+
+    #approach .why-item p {
+        font-size: 13px;
+    }
 }
 
-</style>
-
-<script>
     
 /* =====================================
    FACTORY MANUFACTURING GALLERY
