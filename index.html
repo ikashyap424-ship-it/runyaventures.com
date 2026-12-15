@@ -4338,12 +4338,23 @@ body > * {
 }
 
 /* Mobile background positioning */
+
 @media (max-width: 780px) {
     #about {
+        background:
+            linear-gradient(
+                rgba(246, 245, 242, 0.42),
+                rgba(246, 245, 242, 0.42)
+            ),
+            url("/images/about-wallpaper.jpg")
+            center center / cover no-repeat;
+
         background-position: center;
         background-attachment: scroll;
+        background-size: cover;
     }
 }
+
 
 /* =========================================
    RUNYA — CAPABILITIES BACKGROUND IMAGE
