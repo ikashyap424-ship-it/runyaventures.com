@@ -4343,6 +4343,58 @@ body > * {
     }
 }
 
+/* =========================================
+   RUNYA — CAPABILITIES BACKGROUND IMAGE
+========================================= */
+
+.capabilities {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(246, 245, 242, 0.42),
+            rgba(246, 245, 242, 0.42)
+        ),
+        url("/images/about-wallpaper.jpg")
+        center center / cover no-repeat;
+}
+
+/* Keep heading readable over the image */
+.capabilities .section-heading {
+    color: #17232d !important;
+}
+
+.capabilities .section-description {
+    color: #35414a !important;
+    font-weight: 500;
+}
+
+.capabilities .section-label {
+    color: #a17c42 !important;
+}
+
+/* Keep cards clearly visible */
+.capability-card {
+    background: rgba(255, 255, 255, 0.96);
+}
+
+/* Mobile background adjustment */
+@media (max-width: 780px) {
+    .capabilities {
+        background:
+            linear-gradient(
+                rgba(246, 245, 242, 0.52),
+                rgba(246, 245, 242, 0.52)
+            ),
+            url("/images/about-wallpaper.jpg")
+            center center / cover no-repeat;
+
+        background-attachment: scroll;
+    }
+}
+
 </style>
 
 <script>
