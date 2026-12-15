@@ -4408,6 +4408,45 @@ body > * {
     }
 }
 
+/* ==========================================
+   RUNYA — FACTORY SECTION WALLPAPER
+========================================== */
+
+.factory-section {
+    position: relative;
+    isolation: isolate;
+    background:
+        linear-gradient(
+            rgba(246, 247, 249, 0.30),
+            rgba(246, 247, 249, 0.30)
+        ),
+        url("/images/factory-wallpaper.jpg")
+        center center / cover no-repeat !important;
+}
+
+/* Keep factory content above the wallpaper */
+.factory-section .factory-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Mobile wallpaper adjustment */
+@media (max-width: 600px) {
+    .factory-section {
+        background:
+            linear-gradient(
+                rgba(246, 247, 249, 0.38),
+                rgba(246, 247, 249, 0.38)
+            ),
+            url("/images/factory-wallpaper.jpg")
+            center center / cover no-repeat !important;
+
+        background-attachment: scroll;
+        background-position: center center;
+        background-size: cover;
+    }
+}
+
 </style>
 
 <script>
