@@ -2937,6 +2937,39 @@ section,
     <div class="loader-line"><span></span></div>
 </div>
 
+<script>
+(function () {
+    let hidden = false;
+
+    function hideRunyaLoader() {
+        if (hidden) return;
+
+        hidden = true;
+
+        const loader = document.getElementById("preloader");
+
+        if (loader) {
+            loader.classList.add("hide");
+
+            setTimeout(function () {
+                loader.remove();
+            }, 700);
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(hideRunyaLoader, 500);
+    }, { once: true });
+
+    window.addEventListener("load", hideRunyaLoader, {
+        once: true
+    });
+
+    // Emergency fallback: never leave the loader stuck
+    setTimeout(hideRunyaLoader, 8000);
+})();
+</script>
+
 <!-- NAVIGATION -->
 <header class="header" id="header">
     <div class="container navbar">
