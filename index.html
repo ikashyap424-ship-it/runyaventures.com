@@ -1346,6 +1346,63 @@ img {
     width: 100%;
 }
 
+/* =========================================
+   RUNYA — CONTACT SECTION WALLPAPER
+========================================= */
+
+.contact {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(246, 245, 242, 0.18),
+            rgba(246, 245, 242, 0.18)
+        ),
+        url("/images/contact-wallpaper.jpg")
+        center center / cover no-repeat;
+
+    background-attachment: fixed;
+}
+
+/* Keep contact content above background */
+.contact .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Translucent enquiry form */
+.contact .contact-form {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* Mobile optimization */
+@media (max-width: 780px) {
+
+    .contact {
+        background:
+            linear-gradient(
+                rgba(246, 245, 242, 0.22),
+                rgba(246, 245, 242, 0.22)
+            ),
+            url("/images/contact-wallpaper.jpg")
+            center center / cover no-repeat;
+
+        background-attachment: scroll;
+    }
+
+    .contact .contact-form {
+        background: rgba(255, 255, 255, 0.93);
+    }
+
+    .contact .contact-info {
+        background: rgba(16, 24, 32, 0.96);
+    }
+}
+
 /* FOOTER */
 
 .footer {
