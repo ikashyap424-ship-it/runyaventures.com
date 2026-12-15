@@ -4295,6 +4295,54 @@ body > * {
         height: 170px;
     }
 }
+    
+/* =========================================
+   RUNYA ABOUT SECTION — PREMIUM WALLPAPER
+========================================= */
+
+#about {
+    position: relative;
+    isolation: isolate;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(246, 245, 242, 0.91),
+            rgba(246, 245, 242, 0.86)
+        ),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85")
+        center center / cover no-repeat;
+    overflow: hidden;
+}
+
+/* Subtle architectural texture */
+#about::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            135deg,
+            transparent 45%,
+            rgba(201, 166, 107, 0.07) 100%
+        );
+}
+
+/* Keep About content above wallpaper */
+#about .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Mobile background positioning */
+@media (max-width: 780px) {
+    #about {
+        background-position: center;
+        background-attachment: scroll;
+    }
+}
+
 </style>
 
 <script>
