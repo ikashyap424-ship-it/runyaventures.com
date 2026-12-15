@@ -1567,17 +1567,15 @@ img {
     transform: translateY(0);
 }
 
-/* SAFETY FIX — KEEP LOWER SECTIONS VISIBLE */
+/* FIX: MAKE ALL LOWER WEBSITE SECTIONS VISIBLE */
 
-#approach .reveal,
-.process .reveal,
-.leadership .reveal,
-.company-details .reveal,
-.cta .reveal,
-#contact .reveal {
+.reveal,
+.reveal.visible {
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
+    filter: none !important;
+}
 }
 
 .delay-1 { transition-delay: .1s; }
