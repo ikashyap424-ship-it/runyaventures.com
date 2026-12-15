@@ -1079,6 +1079,58 @@ img {
     line-height: 1.8;
 }
 
+/* =========================================
+   RUNYA — LEADERSHIP WALLPAPER
+========================================= */
+
+.leadership {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(246, 245, 242, 0.18),
+            rgba(246, 245, 242, 0.18)
+        ),
+        url("/images/leadership-wallpaper.jpg")
+        center center / cover no-repeat;
+
+    background-attachment: fixed;
+}
+
+/* Keep leadership content above background */
+.leadership .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Glass-effect director cards */
+.leadership .director-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* Mobile-friendly background */
+@media (max-width: 780px) {
+    .leadership {
+        background:
+            linear-gradient(
+                rgba(246, 245, 242, 0.24),
+                rgba(246, 245, 242, 0.24)
+            ),
+            url("/images/leadership-wallpaper.jpg")
+            center center / cover no-repeat;
+
+        background-attachment: scroll;
+    }
+
+    .leadership .director-card {
+        background: rgba(255, 255, 255, 0.91);
+    }
+}
+
 /* COMPANY DETAILS */
 
 .company-details {
