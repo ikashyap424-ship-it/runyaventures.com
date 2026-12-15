@@ -930,6 +930,53 @@ img {
     line-height: 1.8;
 }
 
+/* =========================================
+   RUNYA — PROCESS SECTION WALLPAPER
+========================================= */
+
+.process {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(246, 245, 242, 0.20),
+            rgba(246, 245, 242, 0.20)
+        ),
+        url("/images/process-wallpaper.jpg")
+        center center / cover no-repeat;
+
+    background-attachment: fixed;
+}
+
+/* Keep content above wallpaper */
+.process .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Translucent process cards */
+.process-card {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(3px);
+}
+
+/* Mobile adjustment */
+@media (max-width: 780px) {
+    .process {
+        background:
+            linear-gradient(
+                rgba(246, 245, 242, 0.25),
+                rgba(246, 245, 242, 0.25)
+            ),
+            url("/images/process-wallpaper.jpg")
+            center center / cover no-repeat;
+
+        background-attachment: scroll;
+    }
+}
+
 /* LEADERSHIP */
 
 .leadership {
